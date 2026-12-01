@@ -1,774 +1,104 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mushahid Ali Kazmi | Cybersecurity, AI & Software Engineering</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Mushahid Ali Kazmi — Computer Science student focused on cybersecurity, AI-assisted tools, networking and software development.">
+  <title>Mushahid Ali Kazmi | Cybersecurity & Software Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-sans antialiased transition-colors duration-500 overflow-x-hidden">
+<body>
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-    <!-- AMBIENT BACKGROUND GLOW EFFECTS -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mushahid Ali Kazmi home"><span class="brand-mark">M<span>.</span></span><span class="brand-name">MUSHAID<span> / PORTFOLIO</span></span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a><a href="#focus">Focus</a><a href="#projects">Projects</a><a href="#contact" class="nav-contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-300 header-bg">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="text-xl font-bold font-mono tracking-tight flex items-center gap-2 logo-text group">
-                <span class="group-hover:rotate-12 transition-transform">&lt;</span>
-                <span>Mushahid.Ali</span>
-                <span class="group-hover:-rotate-12 transition-transform">/&gt;</span>
-            </a>
-
-            <!-- Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold nav-links">
-                <a href="#about" class="transition hover:text-emerald-400">About</a>
-                <a href="#skills" class="transition hover:text-emerald-400">Expertise</a>
-                <a href="#projects" class="transition hover:text-emerald-400">Projects</a>
-                <a href="#specializations" class="transition hover:text-emerald-400">Certifications</a>
-                <a href="#courses" class="transition hover:text-emerald-400">Courses Archive</a>
-                <a href="#terminal" class="transition hover:text-emerald-400">CLI Console</a>
-                <a href="#contact" class="transition hover:text-emerald-400">Contact</a>
-            </nav>
-
-            <!-- Theme Toggle -->
-            <div>
-                <button onclick="toggleTheme()" class="px-4 py-2 rounded-xl border theme-btn transition flex items-center gap-2 text-xs font-mono font-bold shadow-sm">
-                    <i id="themeIcon" class="fa-solid fa-moon"></i>
-                    <span id="themeText">Dark Mode</span>
-                </button>
-            </div>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE • SECURITY • SOFTWARE</div>
+        <p class="hero-kicker">Hello, I'm</p>
+        <h1>Mushahid Ali<br><span class="gradient-text">Kazmi.</span></h1>
+        <p class="hero-description">A Computer Science student exploring the intersection of <strong>cybersecurity, AI-assisted automation, networking,</strong> and <strong>software engineering</strong> — building practical tools and learning by shipping projects.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span>↓</span></a>
+          <a class="button button-ghost" href="#contact">Let's connect <span>↗</span></a>
         </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative">
-        <div class="max-w-5xl mx-auto text-center relative z-10 animate-fade-in">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full badge-box text-xs font-mono mb-6 shadow-md border">
-                <span class="w-2.5 h-2.5 rounded-full badge-dot animate-ping"></span>
-                Cybersecurity • AI • Software Engineering
-            </div>
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-tight">
-                Engineering Secure Systems.<br>
-                <span class="hero-title-gradient bg-clip-text text-transparent">Unstoppable Execution.</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-subtext max-w-3xl mx-auto mb-10 font-mono">
-                Cybersecurity • Network Operations • AI Security Automation • Software Development
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#specializations" class="px-8 py-4 rounded-xl font-bold primary-cta-btn transition shadow-xl hover:scale-105">
-                    Explore Specializations
-                </a>
-                <a href="#contact" class="px-8 py-4 rounded-xl font-bold secondary-cta-btn transition hover:scale-105">
-                    Get in Touch
-                </a>
-            </div>
+        <div class="hero-meta"><span><i></i> Virtual University of Pakistan</span><span>Based in AJK, Pakistan</span></div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Decorative abstract cybersecurity interface">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core-card">
+          <div class="core-top"><span>SECURITY / SYSTEMS</span><span class="live-indicator">● ACTIVE</span></div>
+          <div class="core-symbol"><div class="core-ring"></div><div class="core-shield">⌑</div></div>
+          <div class="core-bottom"><span>LEARN</span><span>BUILD</span><span>SECURE</span></div>
         </div>
+        <div class="float-chip chip-one"><span class="chip-icon">⌘</span><span><b>AI + AUTOMATION</b><small>Local-first workflows</small></span></div>
+        <div class="float-chip chip-two"><span class="chip-icon">⌬</span><span><b>CYBER DEFENSE</b><small>Analyze • Detect • Respond</small></span></div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-24 px-6 border-t section-alt-bg relative">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <h2 class="text-3xl font-extrabold flex items-center gap-3">
-                    <span class="accent-color font-mono text-xl">01.</span> Profile
-                </h2>
-                <p class="text-main leading-relaxed text-base">
-                    Elite IT professional commanding advanced expertise in <strong class="accent-color">cyber threat hunting, enterprise firewall architecture, digital forensics, and secure software engineering</strong>. Backed by an unstoppable collection of high-level certifications from global tech giants including Fortinet, Cisco, IBM, Microsoft, and ISC2.
-                </p>
-                <p class="text-main leading-relaxed text-base">
-                    Currently advancing technical mastery through a <strong class="accent-color-cyan">Bachelor of Science in Computer Science (BSCS)</strong> at Virtual University of Pakistan, proving relentless dedication to digital defense and infrastructure perfection.
-                </p>
-                <div class="grid grid-cols-2 gap-4 font-mono text-sm pt-2">
-                    <div class="p-4 rounded-xl border card-bg shadow-lg transform hover:-translate-y-1 transition">
-                        <span class="accent-color block font-bold text-2xl">Elite</span>
-                        Cyber Security Expert
-                    </div>
-                    <div class="p-4 rounded-xl border card-bg shadow-lg transform hover:-translate-y-1 transition">
-                        <span class="accent-color-cyan block font-bold text-2xl">BSCS</span>
-                        Virtual University
-                    </div>
-                </div>
-            </div>
-
-            <!-- Credentials Card -->
-            <div class="p-8 rounded-2xl border card-bg shadow-2xl relative overflow-hidden group">
-                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition"></div>
-                <h3 class="text-xl font-bold mb-6 border-b pb-4 accent-color font-mono flex items-center gap-2">
-                    <i class="fa-solid fa-id-badge"></i> Profile Snapshot
-                </h3>
-                <ul class="space-y-4 text-sm font-medium">
-                    <li class="flex justify-between border-b pb-3">
-                        <span class="text-subtext">Full Name:</span>
-                        <span class="text-main font-bold">Mushahid Ali Kazmi</span>
-                    </li>
-                    <li class="flex justify-between border-b pb-3">
-                        <span class="text-subtext">Domicile / Region:</span>
-                        <span class="text-main">AJK, Pakistan (Garhi Dupatta, Muzaffarabad)</span>
-                    </li>
-                    <li class="flex justify-between">
-                        <span class="text-subtext">Education:</span>
-                        <span class="text-main">BS Computer Science • In progress</span>
-                    </li>
-                </ul>
-            </div>
+    <section class="section section-wrap" id="about">
+      <div class="section-heading reveal"><p class="section-index">01 / ABOUT</p><h2>Curiosity into<br><span class="gradient-text">working solutions.</span></h2></div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="lead">I’m pursuing a <strong>BS in Computer Science</strong> at Virtual University of Pakistan, with a strong interest in practical cybersecurity and software development.</p>
+          <p>My learning combines defensive security labs, network fundamentals, system troubleshooting, programming, and AI-assisted tooling. I enjoy understanding how systems work, identifying weaknesses in authorized environments, and turning ideas into useful applications.</p>
+          <p>This portfolio brings together the ten technical projects described in my internship CV. Project descriptions reflect the CV; public source links will be added as the corresponding repositories are published and checked.</p>
         </div>
+        <div class="about-facts reveal">
+          <div class="fact"><span class="fact-label">EDUCATION</span><strong>BS Computer Science</strong><small>Virtual University of Pakistan</small></div>
+          <div class="fact"><span class="fact-label">INTEREST AREAS</span><strong>Cybersecurity · AI · Development</strong><small>Defensive and practical focus</small></div>
+          <div class="fact"><span class="fact-label">APPROACH</span><strong>Learn → Build → Improve</strong><small>Hands-on projects and continuous learning</small></div>
+        </div>
+      </div>
     </section>
 
-    <!-- CORE COMPETENCIES & EXPERTISE -->
-    <section id="skills" class="py-24 px-6 border-t relative">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-extrabold mb-12 text-center">
-                <span class="accent-color font-mono text-xl">02.</span> Technical Skills
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-8 rounded-2xl border card-bg shadow-xl transform hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 accent-color flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Cyber Threat Defense</h3>
-                    <ul class="space-y-3 text-sm text-subtext">
-                        <li>• Incident Response & Digital Forensics</li>
-                        <li>• Penetration Testing & Threat Hunting</li>
-                        <li>• Vulnerability Assessment & Management</li>
-                        <li>• Security Operations (SecOps & SIEM)</li>
-                        <li>• Security fundamentals and defensive practices</li>
-                    </ul>
-                </div>
-                <div class="p-8 rounded-2xl border card-bg shadow-xl transform hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 accent-color-cyan flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-network-wired"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Network & Firewalls</h3>
-                    <ul class="space-y-3 text-sm text-subtext">
-                        <li>• Network security fundamentals and Fortinet learning</li>
-                        <li>• Cisco networking and Packet Tracer labs</li>
-                        <li>• TCP/IP, Router & Switch Engineering</li>
-                        <li>• Network Security Support Engineering</li>
-                        <li>• Network troubleshooting and access-control concepts</li>
-                    </ul>
-                </div>
-                <div class="p-8 rounded-2xl border card-bg shadow-xl transform hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Software Architecture</h3>
-                    <ul class="space-y-3 text-sm text-subtext">
-                        <li>• Full-Stack Development with C# & .NET</li>
-                        <li>• Blazor Front-End Engineering</li>
-                        <li>• Database Integration & Management</li>
-                        <li>• Data Structures & Algorithm Optimization</li>
-                        <li>• DevOps, Deployment & Maintenance</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <section class="section section-wrap" id="focus">
+      <div class="section-heading reveal"><p class="section-index">02 / TECHNICAL FOCUS</p><h2>Areas I’m working<br><span class="gradient-text">to get better at.</span></h2></div>
+      <div class="focus-grid">
+        <article class="focus-card reveal"><div class="focus-icon">⌬</div><h3>Cybersecurity</h3><p>Security analysis, incident response concepts, application security, threat indicators, and defensive testing in authorized environments.</p><div class="tags"><span>OWASP concepts</span><span>Log analysis</span><span>DevSecOps</span></div></article>
+        <article class="focus-card reveal"><div class="focus-icon">◈</div><h3>AI & Automation</h3><p>Local AI workflows, retrieval-augmented document assistants, security report automation, and practical data analysis.</p><div class="tags"><span>Python</span><span>Ollama</span><span>Streamlit</span></div></article>
+        <article class="focus-card reveal"><div class="focus-icon">⌘</div><h3>Software & Systems</h3><p>Building web applications and APIs while strengthening networking, operating systems, and endpoint troubleshooting skills.</p><div class="tags"><span>ASP.NET Core</span><span>JavaScript</span><span>Networking</span></div></article>
+      </div>
     </section>
 
-    <!-- PROFESSIONAL SPECIALIZATIONS SECTION -->
-    <section id="specializations" class="py-24 px-6 border-t section-alt-bg">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-extrabold mb-3">
-                <span class="accent-color font-mono text-xl">04.</span> Professional Certifications
-            </h2>
-            <p class="text-subtext text-sm mb-12">Professional certifications and specializations listed in my CV. Credential links should be used for independent verification.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Spec Cards -->
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Cyber Incident Response Specialization', 'Infosec', 'October 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color font-bold">Infosec • October 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Cyber Incident Response Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('Cyber Incident Response Specialization', 'Infosec', 'October 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Microsoft Full-Stack Developer Professional Certificate', 'Microsoft', 'September 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color-cyan group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • September 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Microsoft Full-Stack Developer Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('Microsoft Full-Stack Developer Professional Certificate', 'Microsoft', 'September 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Google IT Support Professional Certificate', 'Google', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl text-blue-400 group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono text-blue-400 font-bold">Google • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Google IT Support Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('Google IT Support Professional Certificate', 'Google', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Cyber Threat Intelligence and Incident Response Specialization', 'Edureka', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color font-bold">Edureka • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Cyber Threat Intelligence and Incident Response Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('Cyber Threat Intelligence and Incident Response Specialization', 'Edureka', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('IBM and ISC2 Cybersecurity Specialist Professional Certificate', 'IBM • ISC2', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl text-purple-400 group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono text-purple-400 font-bold">IBM • ISC2 • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">IBM and ISC2 Cybersecurity Specialist Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('IBM and ISC2 Cybersecurity Specialist Professional Certificate', 'IBM • ISC2', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('IBM Cybersecurity Analyst Professional Certificate', 'IBM', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color font-bold">IBM • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">IBM Cybersecurity Analyst Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('IBM Cybersecurity Analyst Professional Certificate', 'IBM', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('IBM IT Project Manager Professional Certificate', 'IBM • SkillUp', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color-cyan group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color-cyan font-bold">IBM • SkillUp • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">IBM IT Project Manager Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('IBM IT Project Manager Professional Certificate', 'IBM • SkillUp', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('IBM Systems Analyst Professional Certificate', 'IBM • SkillUp', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl text-blue-400 group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono text-blue-400 font-bold">IBM • SkillUp • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">IBM Systems Analyst Professional Certificate</h4>
-                    </div>
-                    <button onclick="openCertModal('IBM Systems Analyst Professional Certificate', 'IBM • SkillUp', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Fortinet Network Security Specialization', 'Fortinet, Inc.', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color-cyan group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Fortinet, Inc. • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Fortinet Network Security Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('Fortinet Network Security Specialization', 'Fortinet, Inc.', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('Cyber Security Manager Certificate Specialization', 'Macquarie University', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl text-purple-400 group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono text-purple-400 font-bold">Macquarie University • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">Cyber Security Manager Certificate Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('Cyber Security Manager Certificate Specialization', 'Macquarie University', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('CISA: Certified Information Systems Auditor Specialization', 'Packt', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color font-bold">Packt • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">CISA: Certified Information Systems Auditor Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('CISA: Certified Information Systems Auditor Specialization', 'Packt', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="p-6 rounded-2xl border card-bg flex flex-col justify-between shadow-lg transform hover:-translate-y-1 transition">
-                    <div>
-                        <div class="h-36 rounded-xl bg-gray-800/40 border mb-4 flex items-center justify-center relative group cursor-pointer" onclick="openCertModal('CRISC: Certified in Risk and Information Systems Control Specialization', 'Packt', 'August 2026')">
-                            <i class="fa-solid fa-award text-4xl accent-color-cyan group-hover:scale-125 transition"></i>
-                            <span class="absolute bottom-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-white border border-gray-700">Preview</span>
-                        </div>
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Packt • August 2026</span>
-                        <h4 class="font-bold text-lg mt-2 mb-2">CRISC: Certified in Risk and Information Systems Control Specialization</h4>
-                    </div>
-                    <button onclick="openCertModal('CRISC: Certified in Risk and Information Systems Control Specialization', 'Packt', 'August 2026')" class="text-xs font-bold mt-4 inline-flex items-center gap-1 accent-color hover:underline text-left">
-                        View Credential Preview <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+    <section class="section section-wrap projects-section" id="projects">
+      <div class="section-heading reveal"><p class="section-index">03 / PROJECT SHOWCASE</p><h2>Projects built around<br><span class="gradient-text">real-world problems.</span></h2><p class="section-intro">Ten technical projects listed in my ISPR Winter Internship 2027 CV. The technology stack and summaries below follow the CV descriptions.</p></div>
+      <div class="project-toolbar reveal"><div class="project-count"><span>10</span> PROJECTS</div><div class="filters" role="group" aria-label="Filter projects"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="security">Security</button><button class="filter-btn" data-filter="ai">AI & SOC</button><button class="filter-btn" data-filter="development">Development</button></div></div>
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="ai security"><div class="project-top"><span class="project-number">01</span><span class="project-type">SOC / AI</span></div><div class="project-icon">▦</div><h3>Mini AI-SOC</h3><p class="project-subtitle">Security Alert Analyzer</p><p class="project-description">A SOC dashboard that parses system and security logs, detects suspicious IoC patterns, assigns severity scores, and generates incident mitigation reports.</p><div class="tech-list"><span>Python</span><span>Streamlit</span><span>Pandas</span><span>Ollama</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="security"><div class="project-top"><span class="project-number">02</span><span class="project-type">APPSEC</span></div><div class="project-icon">⌁</div><h3>WebShield</h3><p class="project-subtitle">Website Security Checker</p><p class="project-description">An authorized web endpoint checker for HTTPS configuration, SSL/TLS certificate validity, security headers, and common server weaknesses with remediation guidance.</p><div class="tech-list"><span>Python</span><span>Requests</span><span>Streamlit</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="security development"><div class="project-top"><span class="project-number">03</span><span class="project-type">CLIENT-SIDE SECURITY</span></div><div class="project-icon">⛨</div><h3>PassGuard</h3><p class="project-subtitle">Password Security Toolkit</p><p class="project-description">A browser-based password analysis toolkit that calculates Shannon entropy, estimates crack times, and checks password policy rules without transmitting credentials.</p><div class="tech-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="security"><div class="project-top"><span class="project-number">04</span><span class="project-type">DEVSECOPS</span></div><div class="project-icon">⑂</div><h3>RepoSentinel</h3><p class="project-subtitle">GitHub Security Gate</p><p class="project-description">CI/CD security workflows for demo repositories that scan for exposed API tokens, secret leaks, and vulnerable dependencies before pull requests are merged.</p><div class="tech-list"><span>GitHub Actions</span><span>Semgrep</span><span>DevSecOps</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="ai security"><div class="project-top"><span class="project-number">05</span><span class="project-type">EMAIL SECURITY</span></div><div class="project-icon">✉</div><h3>PhishLens</h3><p class="project-subtitle">Phishing Email Analyzer</p><p class="project-description">An email threat analyzer that flags deceptive wording, sender address spoofing, suspicious URLs, and urgency tactics to produce transparent risk scores.</p><div class="tech-list"><span>Python</span><span>Streamlit</span><span>Rule Engine</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="security"><div class="project-top"><span class="project-number">06</span><span class="project-type">NETWORK ANALYTICS</span></div><div class="project-icon">⌘</div><h3>NetSleuth</h3><p class="project-subtitle">Network Log Analyzer</p><p class="project-description">A CSV firewall-log visualizer for connection failures, unexpected port usage, anomalous DNS traffic, and potential data-exfiltration indicators.</p><div class="tech-list"><span>Python</span><span>Pandas</span><span>Plotly</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="ai"><div class="project-top"><span class="project-number">07</span><span class="project-type">LOCAL AI / RAG</span></div><div class="project-icon">▤</div><h3>LocalDocs AI</h3><p class="project-subtitle">Private Document Assistant</p><p class="project-description">An offline document assistant for local security manuals and PDFs, supporting natural-language questions with passage citations while keeping processing local.</p><div class="tech-list"><span>Python</span><span>Streamlit</span><span>Local Ollama</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="security development"><div class="project-top"><span class="project-number">08</span><span class="project-type">API SECURITY</span></div><div class="project-icon">⬡</div><h3>SafeVault</h3><p class="project-subtitle">Security Auditor</p><p class="project-description">A unit-tested security auditing suite for web API authentication logic, role-based access control, input sanitization, and security headers against OWASP guidance.</p><div class="tech-list"><span>ASP.NET Core</span><span>xUnit</span><span>SQLite</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="development"><div class="project-top"><span class="project-number">09</span><span class="project-type">FULL-STACK</span></div><div class="project-icon">▣</div><h3>CertTrack</h3><p class="project-subtitle">Cybersecurity Skills Passport</p><p class="project-description">A portfolio dashboard for tracking credentials, ongoing technical courses, hands-on lab milestones, and public verification links in one interface.</p><div class="tech-list"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+        <article class="project-card reveal" data-category="ai security"><div class="project-top"><span class="project-number">10</span><span class="project-type">REPORT AUTOMATION</span></div><div class="project-icon">▧</div><h3>IncidentBrief</h3><p class="project-subtitle">AI Security Report Generator</p><p class="project-description">An incident-documentation workflow that turns incident notes and raw evidence into executive PDF reports with timelines, impact assessments, and mitigation steps.</p><div class="tech-list"><span>Python</span><span>Jinja2</span><span>PDF Engine</span></div><div class="project-foot"><span>CV project</span><span class="source-pending">Public source link pending</span></div></article>
+      </div>
+      <p class="project-note">Note: These entries reproduce the project descriptions in my CV. Individual source repositories and live deployments are not linked until their contents and availability are verified.</p>
     </section>
 
-    <!-- COURSES ARCHIVE BY DOMAIN -->
-    <section id="courses" class="py-24 px-6 border-t">
-        <div class="max-w-6xl mx-auto space-y-20">
-            <div>
-                <h2 class="text-3xl font-extrabold mb-3">
-                    <span class="accent-color font-mono text-xl">04.</span> Comprehensive Course Archive
-                </h2>
-                <p class="text-subtext text-sm mb-12">Detailed breakdown of all verified course modules completed across core domains.</p>
-            </div>
-
-            <!-- DOMAIN 1: Cybersecurity & InfoSec -->
-            <div class="space-y-6">
-                <h3 class="text-xl font-bold border-l-4 border-emerald-500 pl-4 accent-color">1. Cybersecurity, Incident Response & Information Security</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Google • Oct 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Execution: Running the Project</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Infosec • Oct 2026</span>
-                        <h4 class="font-bold text-base mt-2">Technical Deep Dive with Incident Response Tools</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Infosec • Oct 2026</span>
-                        <h4 class="font-bold text-base mt-2">Stages of Incident Response</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Infosec • Oct 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cyber Incident Response</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Google • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">IT Security: Defense against the digital dark arts</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Security and Authentication</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Edureka • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Incident Response and Threat Mitigation</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Edureka • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Vulnerability Assessment and Management</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Edureka • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cyber Threats and Network Security Foundations</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">University of Colorado • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cyber Threats and Attack Vectors</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">ISC2 • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Security Operations</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">ISC2 • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Network Security</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">ISC2 • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Security Principles</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Incident Response and Digital Forensics</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Penetration Testing, Threat Hunting, and Cryptography</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cybersecurity Compliance Framework, Standards & Regulations</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cybersecurity Architecture</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Database Essentials and Vulnerabilities</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Computer Networks and Network Security</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Operating Systems: Overview, Administration, and Security</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Macquarie University • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Cyber Security: Incident Response - Theory to Practice</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Fortinet, Inc. • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Network Security Support Engineer</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Fortinet, Inc. • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">FortiAnalyzer Administrator</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Fortinet, Inc. • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Enterprise Firewall Administrator</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Fortinet, Inc. • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">FortiManager Administrator</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Fortinet, Inc. • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">FortiGate Administrator</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Protection of Information Assets</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Information Systems Operations and Business Resiliency</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Governance and Management of IT</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Systems Acquisition, Development and Implementation</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Information Systems Auditing and Governance</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Information Technology and Security Principles</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Risk Response and Reporting Effectively</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">IT Risk Assessment Practices</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color font-bold">Packt • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Governance and Risk Management Concepts</h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DOMAIN 2: Software Engineering & DevOps -->
-            <div class="space-y-6">
-                <h3 class="text-xl font-bold border-l-4 border-cyan-500 pl-4 accent-color-cyan">2. Software Engineering, DevOps & Web Development</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Sep 2026</span>
-                        <h4 class="font-bold text-base mt-2">Deployment and DevOps</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Full-Stack Developer Capstone Project</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Full-Stack Integration</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Data Structures and Algorithms</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Performance Optimization and Scalability</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Back-End Development with .NET</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Database Integration and Management</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">Microsoft • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Blazor for Front-End Development</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono accent-color-cyan font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Software Testing, Deployment, and Maintenance Strategies</h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DOMAIN 3: IT Infrastructure & Networking -->
-            <div class="space-y-6">
-                <h3 class="text-xl font-bold border-l-4 border-purple-500 pl-4 text-purple-400">3. IT Infrastructure, Networking & Systems Analysis</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">Google • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">System Administration and IT Infrastructure Services</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">Google • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Operating Systems and You: Becoming a Power User</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">Google • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">The Bits and Bytes of Computer Networking</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">Google • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Technical Support Fundamentals</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Information Technology (IT) Fundamentals for Everyone</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Systems Analyst Capstone Project</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">IT Systems Design and Analysis</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Advancing Systems Analysis & Architecture</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Data Visualization and Dashboards with Excel and Cognos</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-purple-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Business Process Modeling, Analysis, and Improvement</h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DOMAIN 4: Project Management & Agile -->
-            <div class="space-y-6">
-                <h3 class="text-xl font-bold border-l-4 border-blue-500 pl-4 text-blue-400">4. Project Management & Agile Methodologies</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">Google • Sep 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Planning: Putting It All Together</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Management Job Search, Resume, and Interview Prep</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Practice Exam for CAPM Certification</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Management Capstone</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Management Communication, Stakeholders & Leadership</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Lifecycle, Information Sharing, and Risk Management</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Management Foundations, Initiation, and Planning</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">IBM • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project Management</h4>
-                    </div>
-                    <div class="p-5 rounded-xl border card-bg shadow-md">
-                        <span class="text-xs font-mono text-blue-400 font-bold">SkillUp • Aug 2026</span>
-                        <h4 class="font-bold text-base mt-2">Project, Stakeholder, and Requirements Management Fundamentals</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="section section-wrap contact-section" id="contact">
+      <div class="contact-panel reveal"><p class="section-index">04 / CONTACT</p><h2>Have an idea?<br><span class="gradient-text">Let's talk.</span></h2><p>Open to learning opportunities, internships, collaboration, and constructive technical discussions.</p><div class="contact-actions"><a class="button button-primary" href="mailto:mushahid.ssaak7610@gmail.com">Email me <span>↗</span></a><a class="button button-ghost" href="https://github.com/ZeroFluxAI" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a><a class="button button-ghost" href="https://zerofluxai.github.io/Portfolio/">Portfolio URL <span>↗</span></a></div><div class="contact-location">GARHI DUPATTA · MUZAFFARABAD · AJK, PAKISTAN</div></div>
     </section>
-
-    <!-- INTERACTIVE TERMINAL CLI -->
-    <section id="projects" class="py-24 px-6 border-t section-alt-bg">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-extrabold mb-3"><span class="accent-color font-mono text-xl">03.</span> Selected Projects</h2>
-            <p class="text-subtext text-sm mb-10">A transparent project index. Links below point to repositories that are currently visible on my GitHub profile; other CV-listed projects will be linked when their public code is available.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <article class="p-7 rounded-2xl border card-bg shadow-lg">
-                    <div class="flex items-center justify-between gap-3 mb-4"><span class="text-xs font-mono accent-color font-bold">AI • EDUCATION</span><span class="text-xs font-mono text-subtext">Repository available</span></div>
-                    <h3 class="text-xl font-bold mb-3">TaleemAI — AI-Powered Educational Analytics</h3>
-                    <p class="text-sm text-subtext leading-relaxed mb-5">An educational machine-learning project with a notebook, datasets/resources documentation, model workflow, dashboard, and report-oriented project materials.</p>
-                    <a class="text-sm font-bold accent-color hover:underline" href="https://github.com/ZeroFluxAI/TaleemAI" target="_blank" rel="noopener noreferrer">View source repository →</a>
-                </article>
-                <article class="p-7 rounded-2xl border card-bg shadow-lg">
-                    <div class="flex items-center justify-between gap-3 mb-4"><span class="text-xs font-mono accent-color-cyan font-bold">SOFTWARE DEVELOPMENT</span><span class="text-xs font-mono text-subtext">Repository available</span></div>
-                    <h3 class="text-xl font-bold mb-3">DualSync</h3>
-                    <p class="text-sm text-subtext leading-relaxed mb-5">A repository reserved for the DualSync project. Public source files are not currently present, so implementation details are intentionally not claimed here.</p>
-                    <a class="text-sm font-bold accent-color-cyan hover:underline" href="https://github.com/ZeroFluxAI/DualSync" target="_blank" rel="noopener noreferrer">View repository →</a>
-                </article>
-            </div>
-            <div class="mt-8 p-6 rounded-2xl border card-bg">
-                <h3 class="font-bold mb-2">Additional projects listed in my CV</h3>
-                <p class="text-sm text-subtext leading-relaxed">Mini AI-SOC, WebShield, PassGuard, RepoSentinel, PhishLens, NetSleuth, LocalDocs AI, SafeVault, CertTrack, and IncidentBrief. Their descriptions are part of my CV; individual public repositories and current implementation status have not yet been confirmed in this portfolio.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="terminal" class="py-24 px-6 border-t section-alt-bg">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-extrabold mb-6 text-center">
-                <span class="accent-color font-mono text-xl">05.</span> Interactive CLI Console
-            </h2>
-            <p class="text-subtext text-center text-sm mb-8">Type commands below like <code class="accent-color font-bold">help</code>, <code class="accent-color font-bold">skills</code>, <code class="accent-color font-bold">specializations</code>, <code class="accent-color font-bold">contact</code>, or <code class="accent-color font-bold">clear</code>.</p>
-            
-            <div class="terminal-box rounded-2xl shadow-2xl overflow-hidden font-mono text-sm border">
-                <div class="terminal-header px-4 py-3 border-b flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block animate-pulse"></span>
-                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-                        <span class="text-xs text-subtext ml-2">mushahid@beast-terminal:~</span>
-                    </div>
-                </div>
-                <div id="terminalBody" class="p-6 h-64 overflow-y-auto space-y-3">
-                    <div>Welcome to Mushahid Ali Kazmi's CLI Console. Type <span class="accent-color font-bold">help</span> to view available commands.</div>
-                </div>
-                <div class="terminal-input-bar px-4 py-3 border-t flex items-center gap-2">
-                    <span class="accent-color font-bold">➜</span>
-                    <span class="accent-color-cyan font-bold">~</span>
-                    <input type="text" id="terminalInput" autofocus class="bg-transparent flex-1 focus:outline-none font-mono text-main" placeholder="Type a command...">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 px-6 border-t">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl font-extrabold mb-6">
-                <span class="accent-color font-mono text-xl">06.</span> Connect With The Expert
-            </h2>
-            <p class="text-subtext mb-10">Available for high-impact Cybersecurity, Network Engineering, and Software Development roles.</p>
-            
-            <div class="flex flex-wrap justify-center gap-6 mb-12">
-                <a href="mailto:mushahid.ssaak7610@gmail.com" class="flex items-center gap-3 px-6 py-4 rounded-xl border card-bg transition hover:scale-105 shadow-md">
-                    <i class="fa-solid fa-envelope accent-color text-xl"></i>
-                    <span class="text-sm font-semibold">mushahid.ssaak7610@gmail.com</span>[cite: 1]
-                </a>
-                <a href="tel:+923408825529" class="flex items-center gap-3 px-6 py-4 rounded-xl border card-bg transition hover:scale-105 shadow-md">
-                    <i class="fa-solid fa-phone accent-color-cyan text-xl"></i>
-                    <span class="text-sm font-semibold">+92 340 8825529</span>[cite: 1]
-                </a>
-                <div class="flex items-center gap-3 px-6 py-4 rounded-xl border card-bg shadow-md">
-                    <i class="fa-solid fa-location-dot text-purple-400 text-xl"></i>
-                    <span class="text-sm font-semibold">Garhi Dupatta, Muzaffarabad, AJK, Pakistan</span>[cite: 1]
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CERTIFICATE PREVIEW MODAL -->
-    <div id="certModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-fade-in">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-8 relative text-white shadow-2xl">
-            <button onclick="closeCertModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 id="modalTitle" class="text-2xl font-black mb-1 accent-color">Certificate Title</h3>
-            <p id="modalMeta" class="text-xs font-mono text-gray-400 mb-6">Issuer • Date</p>
-            
-            <div class="h-64 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 to-cyan-500/10 pointer-events-none"></div>
-                <i class="fa-solid fa-award text-6xl accent-color mb-4 animate-bounce"></i>
-                <p class="text-base font-bold text-slate-100">Credential Preview</p>
-                <p class="text-xs text-slate-400 mt-2 font-mono">Display preview only — verify credentials with the issuing provider</p>
-            </div>
-            
-            <div class="mt-8 flex justify-end">
-                <button onclick="closeCertModal()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:bg-emerald-400 transition shadow-lg">
-                    Close Preview
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="py-8 text-center border-t text-xs text-subtext font-mono">
-        &copy; 2026 Mushahid Ali Kazmi. Engineered for absolute excellence.
-    </footer>
-
-    <!-- Custom JavaScript -->
-    <script src="script.js"></script>
+  </main>
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">M<span>.</span></span></a><span>© <span id="year"></span> Mushahid Ali Kazmi</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
 </body>
 </html>
