@@ -7,7 +7,7 @@
   filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===btn));const f=btn.dataset.filter;cards.forEach(card=>{const cats=(card.dataset.category||'').split(' ');card.hidden=f!=='all'&&!cats.includes(f);});}));
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveal=document.querySelectorAll('.reveal');
-  if(!reduce&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});reveal.forEach(el=>observer.observe(el));}else reveal.forEach(el=>el.classList.add('visible'));
+  if(!reduce&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const group=e.target.parentElement;const siblings=group?[...group.querySelectorAll(':scope > .reveal')]:[];const index=Math.max(0,siblings.indexOf(e.target));e.target.style.transitionDelay=Math.min(index*65,390)+'ms';e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12});reveal.forEach(el=>observer.observe(el));}else reveal.forEach(el=>el.classList.add('visible'));
   const canvas=document.getElementById('particles'),ctx=canvas?.getContext('2d');if(!canvas||!ctx||reduce)return;
   let w=0,h=0,points=[],raf=0,active=!document.hidden;
   function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(58,Math.max(22,Math.floor(w*h/25000)));points=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.19,vy:(Math.random()-.5)*.19}));}
